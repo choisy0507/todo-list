@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Todo List
 
-## Getting Started
+할 일을 추가하고 완료 상태를 관리할 수 있는 Todo List 웹 애플리케이션입니다.
+Next.js와 TypeScript를 사용해 제작했으며, 제공된 Todo List API와 연동하여 할 일 목록을 조회, 추가, 수정, 삭제할 수 있습니다.
 
-First, run the development server:
+## 배포 링크
+
+- 배포 URL: 추후 입력
+- GitHub Repository: 추후 입력
+
+## 사용 기술
+
+- Next.js
+- TypeScript
+- React
+- Tailwind CSS
+- REST API
+- Vercel
+
+## 주요 기능
+
+### 할 일 목록 페이지
+
+- 할 일 목록 조회
+- 진행 중인 할 일과 완료된 할 일 분리 표시
+- 새 할 일 추가
+- Enter 키로 할 일 추가
+- 할 일 완료 / 진행 중 상태 변경
+- 할 일 클릭 시 상세 페이지로 이동
+
+### 할 일 상세 페이지
+
+- 할 일 이름 수정
+- 완료 상태 수정
+- 메모 추가 및 수정
+- 이미지 업로드
+- 이미지 파일명 영어 제한
+- 이미지 파일 크기 5MB 이하 제한
+- 수정 완료 후 목록 페이지로 이동
+- 삭제 후 목록 페이지로 이동
+
+## 실행 방법
+
+프로젝트를 로컬에서 실행하려면 아래 명령어를 사용합니다.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+실행 후 브라우저에서 아래 주소로 접속합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 폴더 구조
 
-## Learn More
+```txt
+src/app
+├── components
+│   ├── AppButton.tsx
+│   ├── EmptyState.tsx
+│   ├── Header.tsx
+│   ├── SectionBadge.tsx
+│   └── TodoItem.tsx
+├── items
+│   └── [itemId]
+│       └── page.tsx
+├── globals.css
+├── layout.tsx
+└── page.tsx
 
-To learn more about Next.js, take a look at the following resources:
+public/images
+├── logo.svg
+├── todo-label.svg
+├── done-label.svg
+├── empty-todo.svg
+├── empty-done.svg
+├── detail-image-icon.svg
+├── image-edit-button.svg
+├── memo-box.svg
+├── edit-button.svg
+├── edit-button-active.svg
+└── delete-button.svg
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+본 프로젝트는 제공된 Todo List API를 사용합니다.
 
-## Deploy on Vercel
+```txt
+https://assignment-todolist-api.vercel.app/api
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+개인 tenantId를 사용하여 할 일 데이터를 관리합니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 구현 내용
+
+- 디자인 시안의 컬러 시스템을 CSS 변수로 관리했습니다.
+- Header, Button, TodoItem, EmptyState 등 재사용 가능한 컴포넌트를 분리했습니다.
+- 목록 페이지와 상세 페이지를 분리하여 구현했습니다.
+- API 요청을 통해 데이터 조회, 생성, 수정, 삭제 기능을 구현했습니다.
+- 이미지 업로드 시 파일명과 용량 조건을 검사하도록 구현했습니다.
+- 모바일, 태블릿, 데스크탑 환경을 고려한 반응형 레이아웃을 적용했습니다.

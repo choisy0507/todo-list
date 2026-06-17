@@ -1,8 +1,23 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+
+  --violet-600: #7c3aed;
+  --violet-100: #ede9fe;
+
+  --rose-500: #f43f5e;
+  --lime-300: #bef264;
+  --amber-800: #92400e;
 }
 
 @theme inline {
@@ -12,15 +27,63 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
+html,
 body {
-  background: var(--background);
+  margin: 0;
+  background: var(--slate-100);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+.todo-shadow {
+  box-shadow: 4px 4px 0 var(--slate-900);
+}
+
+/* 상세 페이지 이미지 업로드 박스 점선 */
+.detail-upload-box {
+  position: relative;
+  border-radius: 24px;
+  background-color: var(--slate-100);
+}
+
+.detail-upload-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: 24px;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--slate-300) 0 12px,
+        transparent 12px 24px
+      )
+      top / calc(100% - 24px) 2px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--slate-300) 0 12px,
+        transparent 12px 24px
+      )
+      bottom / calc(100% - 24px) 2px no-repeat,
+    repeating-linear-gradient(
+        0deg,
+        var(--slate-300) 0 12px,
+        transparent 12px 24px
+      )
+      left / 2px calc(100% - 24px) no-repeat,
+    repeating-linear-gradient(
+        0deg,
+        var(--slate-300) 0 12px,
+        transparent 12px 24px
+      )
+      right / 2px calc(100% - 24px) no-repeat;
+  pointer-events: none;
 }
