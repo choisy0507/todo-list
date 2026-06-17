@@ -5,8 +5,8 @@ Next.js와 TypeScript를 사용해 제작했으며, 제공된 Todo List API와 �
 
 ## 배포 링크
 
-- 배포 URL: 추후 입력
-- GitHub Repository: 추후 입력
+- 배포 URL: https://todo-list-nine-pi-47.vercel.app
+- GitHub Repository: https://github.com/choisy0507/todo-list
 
 ## 사용 기술
 
